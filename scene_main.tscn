@@ -1,8 +1,9 @@
-[gd_scene load_steps=9 format=3 uid="uid://ci6csreiw81wk"]
+[gd_scene load_steps=10 format=3 uid="uid://ci6csreiw81wk"]
 
 [ext_resource type="Script" uid="uid://be00h6rgbolbh" path="res://SceneLoader.gd" id="1_p6sdv"]
 [ext_resource type="Material" uid="uid://ddg4mpjooqje0" path="res://WorldBoundryMaterial.tres" id="2_rvdsr"]
 [ext_resource type="Script" uid="uid://1i6hjybon6qj" path="res://MovingPlatform.gd" id="3_j4aok"]
+[ext_resource type="PackedScene" uid="uid://bjdxxs1d5crqn" path="res://Libraries/Actor/scenes/actor_player.tscn" id="4_1mqca"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7l3nh"]
 size = Vector3(15, 15, 15)
@@ -69,7 +70,10 @@ mesh = SubResource("BoxMesh_1mqca")
 shape = SubResource("BoxShape3D_j4aok")
 
 [node name="Camera3D" type="Camera3D" parent="World3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 20.581333)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 6.9153137)
 
 [node name="Sun" type="DirectionalLight3D" parent="World3D"]
 transform = Transform3D(1, 0, 0, 0, 0.91821843, 0.3960744, 0, -0.3960744, 0.91821843, 0, 0, 0)
+
+[node name="Player" parent="World3D" instance=ExtResource("4_1mqca")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)

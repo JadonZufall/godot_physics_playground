@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3 uid="uid://bjdxxs1d5crqn"]
+
+[ext_resource type="Script" uid="uid://dha2a8bk0cg40" path="res://Libraries/Actor/objects/Actor3D.gd" id="1_d5m2q"]
+[ext_resource type="Script" uid="uid://dqnajknhncqv5" path="res://Libraries/Actor/objects/Actor3DController.gd" id="2_joxve"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_joxve"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_d5m2q"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_joxve"]
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_d5m2q")
+metadata/_custom_type_script = "uid://dha2a8bk0cg40"
+
+[node name="controller" type="Node" parent="."]
+script = ExtResource("2_joxve")
+metadata/_custom_type_script = "uid://dqnajknhncqv5"
+
+[node name="synchronizer" type="MultiplayerSynchronizer" parent="controller"]
+replication_config = SubResource("SceneReplicationConfig_joxve")
+
+[node name="agent" type="NavigationAgent3D" parent="."]
+
+[node name="collider" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_d5m2q")
+
+[node name="model" type="Node3D" parent="."]
+
+[node name="mesh" type="MeshInstance3D" parent="model"]
+mesh = SubResource("CapsuleMesh_joxve")
+skeleton = NodePath("../..")
