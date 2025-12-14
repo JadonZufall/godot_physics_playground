@@ -1,0 +1,75 @@
+[gd_scene load_steps=9 format=3 uid="uid://ci6csreiw81wk"]
+
+[ext_resource type="Script" uid="uid://be00h6rgbolbh" path="res://SceneLoader.gd" id="1_p6sdv"]
+[ext_resource type="Material" uid="uid://ddg4mpjooqje0" path="res://WorldBoundryMaterial.tres" id="2_rvdsr"]
+[ext_resource type="Script" uid="uid://1i6hjybon6qj" path="res://MovingPlatform.gd" id="3_j4aok"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7l3nh"]
+size = Vector3(15, 15, 15)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_p6sdv"]
+size = Vector2(50, 50)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_rvdsr"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1mqca"]
+size = Vector3(5, 0.5, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j4aok"]
+size = Vector3(5, 0.5, 5)
+
+[node name="SceneLoader" type="Node"]
+script = ExtResource("1_p6sdv")
+metadata/_custom_type_script = "uid://be00h6rgbolbh"
+
+[node name="UserInterface" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="World2D" type="Node2D" parent="."]
+
+[node name="World3D" type="Node3D" parent="."]
+
+[node name="GravityArea" type="Area3D" parent="World3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
+gravity_space_override = 3
+gravity_point_center = Vector3(0, 1, 0)
+gravity_direction = Vector3(0, 1, 0)
+
+[node name="collider" type="CollisionShape3D" parent="World3D/GravityArea"]
+shape = SubResource("BoxShape3D_7l3nh")
+
+[node name="WorldBoundry" type="StaticBody3D" parent="World3D"]
+
+[node name="model" type="Node3D" parent="World3D/WorldBoundry"]
+
+[node name="mesh" type="MeshInstance3D" parent="World3D/WorldBoundry/model"]
+material_override = ExtResource("2_rvdsr")
+mesh = SubResource("PlaneMesh_p6sdv")
+skeleton = NodePath("../..")
+
+[node name="collider" type="CollisionShape3D" parent="World3D/WorldBoundry"]
+shape = SubResource("WorldBoundaryShape3D_rvdsr")
+
+[node name="MovingPlatform" type="StaticBody3D" parent="World3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+constant_linear_velocity = Vector3(1, 0, 0)
+script = ExtResource("3_j4aok")
+
+[node name="model" type="Node3D" parent="World3D/MovingPlatform"]
+
+[node name="mesh" type="MeshInstance3D" parent="World3D/MovingPlatform/model"]
+mesh = SubResource("BoxMesh_1mqca")
+
+[node name="collider" type="CollisionShape3D" parent="World3D/MovingPlatform"]
+shape = SubResource("BoxShape3D_j4aok")
+
+[node name="Camera3D" type="Camera3D" parent="World3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 20.581333)
+
+[node name="Sun" type="DirectionalLight3D" parent="World3D"]
+transform = Transform3D(1, 0, 0, 0, 0.91821843, 0.3960744, 0, -0.3960744, 0.91821843, 0, 0, 0)

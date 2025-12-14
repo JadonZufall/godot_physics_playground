@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://d07mb6eer3giu"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_srj5r"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1mqca"]
+
+[node name="Cube" type="RigidBody3D"]
+
+[node name="model" type="Node3D" parent="."]
+
+[node name="mesh" type="MeshInstance3D" parent="model"]
+mesh = SubResource("BoxMesh_srj5r")
+skeleton = NodePath("../../..")
+
+[node name="collider" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_1mqca")
